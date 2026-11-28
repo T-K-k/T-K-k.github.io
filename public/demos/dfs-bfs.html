@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>DFS / BFS 遍历演示</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --surface: #f7fafc;
+      --panel: #fff;
+      --text: #14243b;
+      --muted: #4a5c72;
+      --border: #cfdbe8;
+      --edge: #8699af;
+      --idle: #e6edf5;
+      --pending: #d4e9ff;
+      --blue: #185ca8;
+      --active: #ffca76;
+      --amber: #8b4a08;
+      --done: #c7ebdd;
+      --green: #267458;
+      --on-blue: #fff;
+      --on-active: #352006;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --surface: #172131;
+        --panel: #1e2b3e;
+        --text: #edf3fb;
+        --muted: #b4c4d8;
+        --border: #40536b;
+        --edge: #778da8;
+        --idle: #27364b;
+        --pending: #203f62;
+        --blue: #9bcdff;
+        --active: #f8bc64;
+        --amber: #ffcf88;
+        --done: #20493c;
+        --green: #80d4ae;
+        --on-blue: #132a45;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 0.9rem/1.5 system-ui, sans-serif;
+      color: var(--text);
+      background: var(--surface);
+    }
+    main {
+      padding: clamp(0.65rem, 3vw, 1.25rem);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+    }
+    header, .controls, .legend, .modes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    header { justify-content: space-between; }
+    h1 { margin: 0; font-size: 1.125rem; }
+    h2 { margin: 0; font-size: 0.875rem; }
+    button {
+      min-height: 2.75rem;
+      padding: 0.35rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      background: var(--panel);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"], #next:not(:disabled) {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: var(--on-blue);
+      font-weight: 650;
+    }
+    button:disabled { opacity: 0.48; cursor: default; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+    .workspace {
+      display: grid;
+      gap: 0.75rem;
+      align-items: center;
+      margin-block: 0.65rem 0.75rem;
+    }
+    @media (min-width: 620px) {
+      .workspace { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+    }
+    figure { min-width: 0; margin: 0; }
+    svg { display: block; width: 100%; max-width: 24rem; height: auto; margin-inline: auto; }
+    line { stroke: var(--edge); stroke-width: 2.25; }
+    line.active-edge { stroke: var(--amber); stroke-width: 4; }
+    circle, .legend i {
+      fill: var(--idle);
+      stroke: var(--edge);
+      background: var(--idle);
+      border-color: var(--edge);
+    }
+    circle { stroke-width: 2; transition: fill 180ms ease, stroke 180ms ease; }
+    .pending, .legend .pending { fill: var(--pending); stroke: var(--blue); background: var(--pending); border-color: var(--blue); }
+    .visited, .legend .visited { fill: var(--done); stroke: var(--green); background: var(--done); border-color: var(--green); }
+    .current, .legend .current { fill: var(--active); stroke: var(--amber); background: var(--active); border-color: var(--amber); }
+    svg text { fill: var(--text); font-size: 17px; font-weight: 700; text-anchor: middle; }
+    .current + text { fill: var(--on-active); }
+    .legend { justify-content: center; color: var(--muted); font-size: 0.75rem; }
+    .legend span { white-space: nowrap; }
+    .legend i {
+      display: inline-block;
+      width: 0.68rem;
+      height: 0.68rem;
+      margin-inline-end: 0.2rem;
+      border: 1px solid;
+      border-radius: 50%;
+    }
+    .details { display: grid; gap: 0.45rem; min-width: 0; }
+    .readout {
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      background: var(--panel);
+    }
+    .sequence {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem;
+      min-height: 1.6rem;
+      margin: 0.15rem 0 0;
+      color: var(--muted);
+    }
+    .sequence b {
+      min-width: 1.4em;
+      padding-inline: 0.15em;
+      border-radius: 0.2rem;
+      background: var(--idle);
+      color: var(--text);
+      text-align: center;
+    }
+    #message { min-height: 3em; margin: 0; color: var(--muted); }
+    .progress { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.45rem; }
+    .progress label { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .progress input { flex: 1; min-width: 0; margin: 0; accent-color: var(--blue); }
+    @media (prefers-reduced-motion: reduce) { circle { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>DFS / BFS 遍历演示</h1>
+      <div class="modes" role="group" aria-label="遍历算法">
+        <button type="button" data-mode="DFS" aria-pressed="true" aria-label="DFS 深度优先">DFS</button>
+        <button type="button" data-mode="BFS" aria-pressed="false" aria-label="BFS 广度优先">BFS</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <figure>
+        <svg viewBox="0 0 360 213" role="img" aria-labelledby="graph-title graph-description">
+          <title id="graph-title">七个节点的无向图</title>
+          <desc id="graph-description">A 连到 B、C。B 连到 D、E。C 连到 F、G。E 和 F 也相连。</desc>
+          <g id="edges"></g>
+          <g id="nodes"></g>
+        </svg>
+        <figcaption class="legend">
+          <span><i class="current"></i>当前</span>
+          <span><i class="visited"></i>已访问</span>
+          <span><i class="pending"></i>在栈或队列中</span>
+          <span><i class="idle"></i>未发现</span>
+        </figcaption>
+      </figure>
+
+      <div class="details">
+        <section class="readout" aria-labelledby="frontier-label">
+          <h2 id="frontier-label">递归栈（右端为栈顶）</h2>
+          <p class="sequence" id="frontier"></p>
+        </section>
+        <section class="readout" aria-labelledby="order-label">
+          <h2 id="order-label">访问顺序</h2>
+          <p class="sequence" id="order"></p>
+        </section>
+        <p id="message" role="status"></p>
+      </div>
+    </div>
+
+    <div class="progress">
+      <label for="step">步骤 <output id="progress" for="step">0 / 0</output></label>
+      <input id="step" type="range" min="0" max="0" value="0">
+    </div>
+    <div class="controls" role="group" aria-label="遍历步骤">
+      <button type="button" id="reset">重置</button>
+      <button type="button" id="prev" disabled>上一步</button>
+      <button type="button" id="next" disabled>下一步</button>
+    </div>
+    <noscript>这项演示需要启用 JavaScript。</noscript>
+  </main>
+
+  <script>
+    const points = {
+      A: [180, 31], B: [90, 103], C: [270, 103],
+      D: [29, 181], E: [129, 181], F: [231, 181], G: [331, 181],
+    };
+    const connections = [
+      ["A", "B"], ["A", "C"], ["B", "D"], ["B", "E"],
+      ["C", "F"], ["C", "G"], ["E", "F"],
+    ];
+    const start = "A";
+    const byId = (id) => document.getElementById(id);
+    const edgeKey = (a, b) => [a, b].sort().join("");
+    const adjacency = new Map(Object.keys(points).map((node) => [node, []]));
+    const lines = new Map();
+    const circles = new Map();
+
+    function svgElement(tag, attributes) {
+      const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [name, value] of Object.entries(attributes)) {
+        element.setAttribute(name, value);
+      }
+      return element;
+    }
+
+    for (const [a, b] of connections) {
+      adjacency.get(a).push(b);
+      adjacency.get(b).push(a);
+      const [x1, y1] = points[a];
+      const [x2, y2] = points[b];
+      const line = svgElement("line", { x1, y1, x2, y2 });
+      byId("edges").append(line);
+      lines.set(edgeKey(a, b), line);
+    }
+    for (const neighbors of adjacency.values()) neighbors.sort();
+
+    for (const [node, [x, y]] of Object.entries(points)) {
+      const circle = svgElement("circle", { cx: x, cy: y, r: 20 });
+      const label = svgElement("text", { x, y, dy: "0.35em" });
+      label.textContent = node;
+      byId("nodes").append(circle, label);
+      circles.set(node, circle);
+    }
+
+    function dfsSteps() {
+      const stack = [];
+      const visited = new Set();
+      const steps = [];
+      function record(message, current = null, edge = null) {
+        steps.push({ current, edge, frontier: [...stack], order: [...visited], message });
+      }
+
+      record("从 A 开始，按字母顺序检查邻居。");
+      function visit(node, parent) {
+        visited.add(node);
+        stack.push(node);
+        record(parent ? `沿 ${parent} → ${node} 下探，访问 ${node} 并入栈。` : "访问起点 A，将 A 入栈。",
+          node, parent ? edgeKey(parent, node) : null);
+
+        for (const neighbor of adjacency.get(node)) {
+          if (!visited.has(neighbor)) visit(neighbor, node);
+        }
+
+        stack.pop();
+        record(parent ? `${node} 的邻居已处理完毕，出栈并回到 ${parent}。` : "A 出栈。递归栈已空，遍历结束。",
+          parent, parent ? edgeKey(parent, node) : null);
+      }
+      visit(start, null);
+      return steps;
+    }
+
+    function bfsSteps() {
+      const queue = [start];
+      const discovered = new Set([start]);
+      const order = [];
+      const steps = [{
+        current: null, edge: null, frontier: [start], order: [],
+        message: "起点 A 入队。按字母顺序检查邻居，发现时标记。",
+      }];
+
+      while (queue.length) {
+        const node = queue.shift();
+        order.push(node);
+        const added = [];
+        for (const neighbor of adjacency.get(node)) {
+          if (discovered.has(neighbor)) continue;
+          discovered.add(neighbor);
+          queue.push(neighbor);
+          added.push(neighbor);
+        }
+        const message = added.length ? `取出 ${node}，将新发现的 ${added.join("、")} 入队。`
+          : `取出 ${node}，没有新邻居。`;
+        steps.push({ current: node, edge: null, frontier: [...queue], order: [...order], message });
+      }
+
+      steps.push({ current: null, edge: null, frontier: [], order: [...order], message: "队列已空，遍历结束。" });
+      return steps;
+    }
+
+    function showSequence(element, nodes, separator) {
+      element.replaceChildren();
+      if (!nodes.length) {
+        element.textContent = "空";
+        return;
+      }
+      nodes.forEach((node, index) => {
+        if (index) element.append(separator);
+        const chip = document.createElement("b");
+        chip.textContent = node;
+        element.append(chip);
+      });
+    }
+
+    const timelines = { DFS: dfsSteps(), BFS: bfsSteps() };
+    const modes = document.querySelectorAll("[data-mode]");
+    const slider = byId("step");
+    let mode = "DFS";
+    let index = 0;
+
+    function render() {
+      const steps = timelines[mode];
+      const last = steps.length - 1;
+      const { current, edge, frontier, order, message } = steps[index];
+      const isBfs = mode === "BFS";
+
+      for (const [node, circle] of circles) {
+        const state = node === current ? "current"
+          : order.includes(node) ? "visited"
+          : frontier.includes(node) ? "pending" : "idle";
+        circle.setAttribute("class", state);
+      }
+      for (const [key, line] of lines) line.classList.toggle("active-edge", key === edge);
+
+      for (const button of modes) {
+        button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+      }
+      byId("frontier-label").textContent = isBfs ? "队列（左端为队首）" : "递归栈（右端为栈顶）";
+      showSequence(byId("frontier"), frontier, " · ");
+      showSequence(byId("order"), order, " → ");
+      byId("message").textContent = message;
+      byId("progress").value = `${index} / ${last}`;
+      slider.max = last;
+      slider.value = index;
+      slider.setAttribute("aria-valuetext", `第 ${index} 步，共 ${last} 步`);
+      byId("prev").disabled = index === 0;
+      byId("next").disabled = index === last;
+    }
+
+    function goTo(step) {
+      index = Math.max(0, Math.min(step, timelines[mode].length - 1));
+      render();
+    }
+
+    for (const button of modes) {
+      button.addEventListener("click", () => {
+        if (mode === button.dataset.mode) return;
+        mode = button.dataset.mode;
+        goTo(0);
+      });
+    }
+    slider.addEventListener("input", () => goTo(slider.valueAsNumber));
+    byId("prev").addEventListener("click", () => goTo(index - 1));
+    byId("next").addEventListener("click", () => goTo(index + 1));
+    byId("reset").addEventListener("click", () => goTo(0));
+    render();
+
+    // 同源文章内嵌时，随布局和步骤内容调整高度。
+    const frame = window.frameElement;
+    if (frame?.hasAttribute("data-dfs-bfs-demo")) {
+      const content = document.querySelector("main");
+      new ResizeObserver(() => {
+        frame.style.height = `${Math.ceil(content.getBoundingClientRect().height)}px`;
+      }).observe(content);
+    }
+  </script>
+</body>
+</html>

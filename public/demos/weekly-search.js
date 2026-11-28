@@ -139,10 +139,19 @@ function maze() {
 
 function robot() {
   // 5 × 6 个方格，障碍在第 2 行第 3 列。位置以格点左上的格子编号。
-  const rows=5, cols=6, start=[1,1,1], goal=[4,5], facing=["北","东","南","西"];
-  function clear(x,y) {
-    if(x<1 || x>=rows || y<1 || y>=cols) return false;
-    return !((x===1 || x===2) && (y===2 || y===3));
+  const rows = 5, cols = 6;
+  const start = [1, 1, 1], goal = [4, 5], facing = ["北", "东", "南", "西"];
+  const obstacle = [2, 3];
+  const attempt = [1, 2];
+  const blocked = [
+    [obstacle[0] - 1, obstacle[1] - 1],
+    [obstacle[0] - 1, obstacle[1]],
+    [obstacle[0], obstacle[1] - 1],
+    obstacle,
+  ];
+  function clear(x, y) {
+    return x >= 1 && x < rows && y >= 1 && y < cols
+      && !blocked.some(([r, c]) => r === x && c === y);
   }
   function moves([x,y,d]) {
     const result=[["左转",[x,y,(d+3)%4]],["右转",[x,y,(d+1)%4]]];
@@ -172,31 +181,80 @@ function robot() {
       queue.push(v);
     }
   }
-  const steps=path.map(({point,cmd},i)=>{
-    const [x,y,d]=point;
-    const end=i===path.length-1;
-    return {point,trail:path.slice(0,i+1),action:cmd+"　·　"+i+" 秒",
-      detail:end ? "到达终点。BFS 首次取出终点时得到这条最短指令序列。" :
-        i===0 ? "蓝色箭头从 (1,1) 朝东出发。红叉是障碍，前方格点紧邻障碍，只能先转向。" :
-        "朝"+facing[d]+"。从这里可以执行："+moves(point).map(([op])=>op).join("、")+"。",
-      state:"状态 ("+x+", "+y+", "+facing[d]+")　｜　终点 (4,5)"};
+  const steps = path.map(({point, cmd}, i) => {
+    const [x, y, d] = point;
+    const end = i === path.length - 1;
+    const tried = i === 0;
+    return {
+      point, trail: path.slice(0, i + 1), tried,
+      action: tried ? "试走一格 · 机身碰撞" : cmd + "　·　" + i + " 秒",
+      detail: tried
+        ? "从 (1,1) 向东试走到 (1,2)。机身右下部分会碰到障碍格 (2,3)，这条指令无法执行。"
+        : end
+          ? "到达终点。BFS 首次取出终点时得到这条最短指令序列。"
+          : "面朝" + facing[d] + "，可执行" + moves(point).map(([op]) => op).join("、") + "。",
+      state: tried
+        ? "第 1 秒可入队：(1,1,北)、(1,1,南)。"
+        : "状态 (" + x + ", " + y + ", " + facing[d] + ")　｜　终点 (4,5)",
+    };
   });
-  return {problem:"D 题 · P1126 机器人搬重物",title:"回放 BFS 找到的最短指令",steps,paint(s){
-    const unit=34, ox=48, oy=25;
-    for(let r=1;r<=rows;r++) for(let c=1;c<=cols;c++) {
-      const x=ox+(c-1)*unit, y=oy+(r-1)*unit;
-      const obstacle=r===2 && c===3;
-      box(x,y,unit,unit,obstacle ? "warm" : "panel",false,0);
-      if(obstacle) draw("text",{x:x+17,y:y+17,style:"fill:var(--danger)"},"×");
-    }
-    const point=([r,c])=>[ox+c*unit,oy+r*unit];
-    const [gx,gy]=point(goal);
-    draw("circle",{cx:gx,cy:gy,r:9,fill:"var(--green)",stroke:"var(--ink)","stroke-width":2});
-    label(gx,gy+22,"终点");
-    draw("polyline",{points:s.trail.map(v=>point(v.point).join(",")).join(" "),fill:"none",stroke:"var(--accent)","stroke-width":3,"stroke-dasharray":"5 3"});
-    const [x,y]=point(s.point);
-    draw("path",{d:"M 0 -11 L 8 8 L 0 4 L -8 8 Z",transform:"translate("+x+" "+y+") rotate("+s.point[2]*90+")",fill:"var(--accent)",stroke:"var(--panel)","stroke-width":1.5});
-  }};
+
+  return {
+    problem: "D 题 · P1126 机器人搬重物",
+    title: "从机身碰撞到最短指令",
+    steps,
+    paint(s) {
+      const unit = 34, ox = 48, oy = 25;
+      const showBody = $("robot-body").checked;
+      for (let r = 1; r <= rows; r++) {
+        for (let c = 1; c <= cols; c++) {
+          const x = ox + (c - 1) * unit, y = oy + (r - 1) * unit;
+          const wall = r === obstacle[0] && c === obstacle[1];
+          box(x, y, unit, unit, wall ? "warm" : "panel", false, 0);
+          if (wall) draw("text", {x: x + 17, y: y + 17, style: "fill:var(--danger)"}, "×");
+        }
+      }
+      const point = ([r, c]) => [ox + c * unit, oy + r * unit];
+      const [gx, gy] = point(goal);
+      draw("circle", {cx: gx, cy: gy, r: 9, fill: "var(--green)", stroke: "var(--ink)", "stroke-width": 2});
+      label(gx, gy + 22, "终点");
+      draw("polyline", {
+        points: s.trail.map(v => point(v.point).join(",")).join(" "),
+        fill: "none", stroke: "var(--accent)", "stroke-width": 3, "stroke-dasharray": "5 3",
+      });
+      const [x, y] = point(s.point);
+      if (showBody) {
+        draw("circle", {
+          class: "robot-body", cx: x, cy: y, r: 0.8 * unit,
+          fill: "var(--blue)", "fill-opacity": 0.46, stroke: "var(--accent)", "stroke-width": 2,
+        });
+      }
+      if (s.tried) {
+        const [tx, ty] = point(attempt);
+        draw("line", {x1: x, y1: y, x2: tx, y2: ty, stroke: "var(--muted)", "stroke-dasharray": "4 3"});
+        label(tx + 8, 14, "试走 (1,2)");
+        if (showBody) {
+          draw("circle", {
+            class: "robot-collision", cx: tx, cy: ty, r: 0.8 * unit, fill: "var(--danger)",
+            "fill-opacity": 0.22, stroke: "var(--danger)", "stroke-width": 2, "stroke-dasharray": "5 3",
+          });
+          for (const corner of blocked) {
+            const [cx, cy] = point(corner);
+            draw("circle", {
+              class: "robot-blocked", cx, cy, r: 4, fill: "var(--panel)", stroke: "var(--danger)", "stroke-width": 2,
+            });
+          }
+        } else {
+          draw("circle", {cx: tx, cy: ty, r: 4, fill: "var(--muted)"});
+        }
+      }
+      draw("path", {
+        d: "M 0 -11 L 8 8 L 0 4 L -8 8 Z",
+        transform: "translate(" + x + " " + y + ") rotate(" + s.point[2] * 90 + ")",
+        fill: "var(--accent)", stroke: "var(--panel)", "stroke-width": 1.5,
+      });
+    },
+  };
 }
 
 const scenes={lift:elevator,queens,maze,robot};
@@ -231,6 +289,10 @@ $("prev").onclick=()=>seek(index-1);
 $("next").onclick=()=>seek(index+1);
 $("reset").onclick=()=>seek(0);
 $("step").oninput=()=>seek($("step").valueAsNumber);
+if (key === "robot") {
+  $("robot-view").hidden = false;
+  $("robot-body").onchange = () => render(index);
+}
 $("play").onclick=()=>{
   if(timer!==null) return pause();
   if(index===last) render(0);

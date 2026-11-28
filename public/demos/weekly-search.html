@@ -16,6 +16,8 @@ svg{width:100%;height:auto;max-height:262px;display:block}svg text{font:600 13px
 aside{padding:4px 8px;min-width:0}aside strong{display:block;font-size:1.05rem}aside p{margin:6px 0;color:var(--muted);overflow-wrap:anywhere}
 @media(min-width:570px){.stage{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
 nav,.track{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.track{margin:12px 0 8px}.track input{flex:1;min-width:45px;accent-color:var(--accent)}.track label{font-variant-numeric:tabular-nums}
+#robot-view{margin-top:8px;min-height:40px;align-items:center;gap:6px;color:var(--ink);cursor:pointer}
+#robot-view:not([hidden]){display:inline-flex}#robot-body{accent-color:var(--accent)}
 button{font:inherit;padding:7px 12px;min-height:40px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--panel);cursor:pointer}
 #play{color:var(--button);background:var(--accent);border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -26,6 +28,7 @@ button{font:inherit;padding:7px 12px;min-height:40px;border:1px solid var(--line
 <header><p id="problem"></p><h1 id="title">搜索过程</h1></header>
 <div class="stage"><svg id="plot" viewBox="0 0 300 222" role="img"></svg>
 <aside aria-live="polite"><strong id="action"></strong><p id="detail"></p><p id="state"></p></aside></div>
+<label id="robot-view" hidden><input type="checkbox" id="robot-body" checked> 显示机身和碰撞点</label>
 <div class="track"><label for="step">步骤 <output id="count"></output></label><input id="step" type="range" min="0" value="0"></div>
 <nav aria-label="控制演示"><button id="play">播放</button><button id="prev">上一步</button><button id="next">下一步</button><button id="reset">重置</button></nav>
 <noscript>请启用 JavaScript 查看逐步演示。</noscript>

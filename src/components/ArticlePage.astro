@@ -21,6 +21,8 @@ interface Props {
 const { entry } = Astro.props;
 const collection = entry.collection;
 const { Content, headings, remarkPluginFrontmatter } = await entry.render();
+const sectionDepth = Math.min(...headings.filter(({ depth }) => depth > 1).map(({ depth }) => depth));
+const sectionHeadings = headings.filter(({ depth }) => depth === sectionDepth);
 
 const jsonLd = {
 	"@context": "https://schema.org",
@@ -91,6 +93,26 @@ const jsonLd = {
                 {!entry.data.image && <div class="border-[var(--line-divider)] border-dashed border-b-[1px] mb-5"></div>}
             </div>
 
+            {siteConfig.toc.enable && sectionHeadings.length > 0 && (
+                <details class="group mb-5 rounded-xl border border-[var(--line-divider)] 2xl:hidden" data-pagefind-ignore>
+                    <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 font-medium text-90">
+                        本文目录
+                        <Icon name="material-symbols:expand-more-rounded" class="text-xl text-[var(--primary)] group-open:rotate-180" aria-hidden="true" />
+                    </summary>
+                    <nav aria-label="本文目录" class="px-4 pb-3">
+                        <ul>
+                            {sectionHeadings.map(({ slug, text }) => (
+                                <li>
+                                    <a href={`#${slug}`} class="block py-2 text-sm leading-relaxed text-75 hover:text-[var(--primary)] hover:underline">
+                                        {text.replace(/#$/, "").trim()}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                </details>
+            )}
+
             <!-- always show cover as long as it has one -->
 
             {entry.data.image &&
@@ -130,3 +152,9 @@ const jsonLd = {
     </div>
 
 </MainGridLayout>
+
+<style>
+    summary::-webkit-details-marker {
+        display: none;
+    }
+</style>

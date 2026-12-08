@@ -3,7 +3,7 @@ title: 图论基础：Dijkstra 最短路
 published: 2026-11-24
 description: 学习单源最短路、松弛与堆优化，并通过六道洛谷例题理解反向建图、最短路计数和枚举汇合点。
 tags: [算法竞赛, 图论, 最短路, Dijkstra, BFS]
-category: 算法竞赛
+category: 最短路
 draft: false
 ---
 

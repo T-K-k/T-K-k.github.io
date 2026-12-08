@@ -7,7 +7,7 @@
 
 欢迎页沿用 `src/config.ts` 中的昵称、头像和简介。介绍文案、入口卡片及欢迎页样式在 `src/pages/index.astro` 中修改。背景图为 `public/images/welcome-mountains.jpg`，摄影 Marek Piwnicki，作品 [Sharp Night](https://unsplash.com/photos/the-night-sky-over-a-snowy-mountain-range-eVg2GOJ2A_k)，遵循 [Unsplash License](https://unsplash.com/license)。页面右下角保留图片来源。
 
-欢迎页采用单独的文档布局，保留桌面项目现有的“进入博客”和“视频文稿”两个入口。往返欢迎页的链接必须带 `data-no-swup`，让浏览器完整加载另一套布局；同栏目内部的页面切换继续使用 Swup。算法博客导航中的“博客”和站点标题均返回 `/blog/`，不通过导航展示文稿入口。文稿导航中的“欢迎页”可返回 `/`。跨栏目链接也完整加载，以同步导航、侧边栏与颜色。
+欢迎页采用单独的文档布局，将“算法笔记”和“视频文稿”两个入口竖直排列。往返欢迎页的链接必须带 `data-no-swup`，让浏览器完整加载另一套布局；进入和离开关于页时完整加载页面，其余同栏目内的页面切换继续使用 Swup。算法博客导航中的“博客”和站点标题均返回 `/blog/`，不通过导航展示文稿入口。文稿导航中的“欢迎页”可返回 `/`。跨栏目链接也完整加载，以同步导航、侧边栏与颜色。
 
 ```sh
 pnpm check

@@ -3,7 +3,7 @@ title: 图论基础：图的存储与遍历
 published: 2026-11-16
 description: 图论基础知识、邻接表、DFS 与 BFS。
 tags: [算法竞赛, 图论, DFS, BFS]
-category: 算法竞赛
+category: 图论
 draft: false
 ---
 

@@ -3,7 +3,7 @@ title: 图论基础：SPFA、负权边与负权环
 published: 2026-11-30
 description: 学习 Bellman-Ford 的松弛和 SPFA 的队列优化，并通过洛谷 P3385 理解如何用路径边数判断负环。
 tags: [算法竞赛, 图论, 最短路, SPFA, Bellman-Ford, 负权环]
-category: 算法竞赛
+category: 最短路
 draft: false
 ---
 

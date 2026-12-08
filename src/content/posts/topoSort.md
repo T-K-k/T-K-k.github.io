@@ -3,7 +3,7 @@ title: 图论基础：拓扑排序
 published: 2026-11-23
 description: 学习拓扑排序的基本原理、入度与队列的应用，并记录洛谷 B3644、P1347 两道例题。
 tags: [算法竞赛, 图论, 拓扑排序, BFS]
-category: 算法竞赛
+category: 图论
 draft: false
 ---
 

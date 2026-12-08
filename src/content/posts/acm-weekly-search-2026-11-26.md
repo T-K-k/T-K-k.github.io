@@ -3,7 +3,7 @@ title: 2026.11.26 ACM 集训队周测题解——搜索专题
 published: 2026-11-28
 description: 本次周测四道搜索题的建模、复杂度与 C++17 实现，涵盖 DFS、BFS、Dijkstra、Floyd 和并查集。
 tags: [算法竞赛, DFS, BFS, 最短路, 并查集]
-category: 算法竞赛
+category: 周测题解
 draft: false
 ---
 

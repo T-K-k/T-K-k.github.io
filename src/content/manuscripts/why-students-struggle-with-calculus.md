@@ -4,7 +4,7 @@ published: 2026-12-05
 description: "从微积分教材如何引入极限，谈数学教学和学生的学习体验。"
 image: ""
 tags: []
-category: "视频文稿"
+category: "Anthony看世界"
 draft: false
 lang: "zh-CN"
 ---

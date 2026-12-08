@@ -64,6 +64,7 @@ const className = Astro.props.class;
     </div>
 
     <!-- tags -->
+    {(collection !== "manuscripts" || tags?.length > 0) &&
     <div class:list={["items-center", {"flex": !hideTagsForMobile, "hidden md:flex": hideTagsForMobile}]}>
         <div class="meta-icon"
         >
@@ -80,5 +81,5 @@ const className = Astro.props.class;
             ))}
             {!(tags && tags.length > 0) && <div class="transition text-50 text-sm font-medium">{i18n(I18nKey.noTags)}</div>}
         </div>
-    </div>
+    </div>}
 </div>

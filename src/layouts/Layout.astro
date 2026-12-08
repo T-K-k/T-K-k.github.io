@@ -260,8 +260,8 @@ function disableAnimation() {
 }
 */
 
-// Swup only replaces main and #toc. A section change also needs a new navbar,
-// sidebar, and color configuration, including links written inside Markdown.
+// Swup only replaces main and #toc. Section changes and About page links load
+// the complete document, including links written inside Markdown.
 document.addEventListener('click', (event) => {
     const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
     if (!(anchor instanceof HTMLAnchorElement)) return;

@@ -3,7 +3,7 @@ title: 图论基础：Floyd 最短路
 published: 2026-11-30
 description: 学习 Floyd 的中转点转移，并通过洛谷 P2910、P1119、P2888 练习分段最短路、增量 Floyd 和最小瓶颈路径。
 tags: [算法竞赛, 图论, 最短路, Floyd, 动态规划]
-category: 算法竞赛
+category: 最短路
 draft: false
 ---
 

@@ -4,7 +4,7 @@ published: 2026-12-05
 description: "从塔利班谈到伊朗革命和日内瓦宗教改革，讨论宗教、权力与个人自由。"
 image: ""
 tags: []
-category: "视频文稿"
+category: "安争鸣"
 draft: false
 lang: "zh-CN"
 ---

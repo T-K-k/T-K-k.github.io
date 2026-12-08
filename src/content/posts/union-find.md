@@ -4,7 +4,7 @@ title: 并查集学习笔记
 published: 2026-11-15
 description: 记录并查集的基本原理与 C++ 实现
 tags: [C++, 并查集, 算法竞赛]
-category: 算法竞赛
+category: 并查集
 draft: false
 ---
 

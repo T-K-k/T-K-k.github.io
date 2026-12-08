@@ -8,35 +8,26 @@ import { url } from "../utils/url-utils";
 // the two layouts use full navigation because their Swup containers differ.
 const title = `${profileConfig.name} · ${siteConfig.title}`;
 const canonical = new URL(url("/"), Astro.site);
-
 const destinations = [
 	{
-		icon: "simple-icons:bilibili",
-		label: "bilibili",
-		detail: "我的b站账号",
-		href: "https://space.bilibili.com/3546917824890932",
+		label: "GitHub",
+		href: "https://github.com/T-K-k",
 		external: true,
 	},
 	{
-		icon: "simple-icons:codeforces",
-		label: "Codeforces",
-		detail: "我的Codeforces",
-		href: "https://codeforces.com/profile/aitouka",
-		external: true,
+		label: "文章归档",
+		href: url("/archive/"),
+		external: false,
 	},
 	{
-		icon: "material-symbols:person-outline-rounded",
 		label: "关于我",
-		detail: "认识一下",
 		href: url("/about/"),
 		external: false,
 	},
 	{
-		icon: "simple-icons:luogu",
-		label: "洛谷",
-		detail: "我的洛谷主页",
-		href: "https://www.luogu.com.cn/user/662544",
-		external: true,
+		label: "RSS 订阅",
+		href: url("/rss.xml"),
+		external: false,
 	},
 ];
 ---
@@ -79,25 +70,21 @@ const destinations = [
 					</div>
 				</div>
 				<p class="bio">{profileConfig.bio}</p>
-				<p class="invitation">在这里，你可以看到我的视频文字稿，也可以看到我的算法竞赛学习笔记。<br />很高兴与你相遇。</p>
+				<p class="invitation">在这里，写下学到的知识，也留住生活的片刻。<br />很高兴与你相遇，欢迎随便翻翻。</p>
 				<ul class="interests" aria-label="记录的主题">
-					<li>视频文稿</li><li>算法笔记</li>
+					<li>C++</li><li>算法笔记</li><li>学习与生活</li>
 				</ul>
 
-				<nav class="destinations" aria-label="了解更多">
-					{destinations.map((item) => (
-						<a class="destination" href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} data-no-swup>
-							<Icon name={item.icon} class="destination-icon" />
-							<span class="destination-copy"><span class="destination-label">{item.label}</span><span class="destination-detail">{item.detail}</span></span>
-							<Icon name="material-symbols:arrow-outward-rounded" class="outward" />
-						</a>
-					))}
-				</nav>
-
 				<div class="entry">
-					<div class="entry-note"><span class="status-dot" aria-hidden="true"></span>保持好奇，慢慢积累。<span class="entry-note-en">STAY CURIOUS</span></div>
-					<a class="enter-blog enter-manuscripts" href={url("/manuscripts/")} data-no-swup><span>视频文稿</span><Icon name="material-symbols:description-rounded" /></a>
-					<a class="enter-blog" href={url("/blog/")} data-no-swup><span>进入博客</span><Icon name="material-symbols:arrow-right-alt-rounded" /></a>
+					<div class="entry-buttons">
+						<a class="enter-blog" href={url("/blog/")} data-no-swup><span>算法笔记</span><Icon name="material-symbols:arrow-right-alt-rounded" /></a>
+						<a class="enter-blog enter-manuscripts" href={url("/manuscripts/")} data-no-swup><span>视频文稿</span><Icon name="material-symbols:arrow-right-alt-rounded" /></a>
+					</div>
+					<nav class="destinations" aria-label="了解更多">
+						{destinations.map((item) => (
+							<a href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} data-no-swup>{item.label}</a>
+						))}
+					</nav>
 				</div>
 				<footer class="intro-footer"><span>© {new Date().getFullYear()} {profileConfig.name}</span><span>很高兴，你来过。</span></footer>
 			</section>
@@ -136,36 +123,17 @@ const destinations = [
 	.invitation { font-size: 14px; line-height: 1.95; color: #78899a; margin-top: 11px; }
 	.interests { display: flex; flex-wrap: wrap; list-style: none; gap: 9px; padding: 0; margin: 19px 0 29px; }
 	.interests li { font-size: 11px; color: #657e94; border-radius: 6px; padding: 5px 10px; background: #f2f6f9; letter-spacing: .3px; }
-	.destinations { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-	.destination { border: 1px solid #e0e8ef; border-radius: 14px; padding: 16px; display: flex; gap: 12px; align-items: center; min-width: 0; transition: background .2s, border-color .2s, transform .2s; }
-	.destination:hover { background: #f6f9fc; border-color: #aac4d9; transform: translateY(-2px); }
-	.destination-icon { font-size: 23px; color: #3d6b8c; flex-shrink: 0; }
-	.destination-copy { min-width: 0; display: grid; gap: 5px; }
-	.destination-label { color: #708397; font-size: 12px; }
-	.destination-detail { color: #2e465e; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
-	.outward { margin-left: auto; color: #7c90a3; font-size: 16px; flex-shrink: 0; }
-	.entry { margin-top: auto; padding-top: 28px; }
-	.entry-note { display: flex; align-items: center; gap: 8px; border-top: 1px solid #e6edf3; padding-top: 21px; margin-bottom: 18px; color: #75889b; font-size: 12px; }
-	.status-dot { width: 6px; height: 6px; border-radius: 50%; background: #6a9a8c; }
-	.entry-note-en { margin-left: auto; font-size: 9px; letter-spacing: 1.4px; color: #8a9cab; }
+	.destinations { display: flex; flex-wrap: wrap; align-items: center; column-gap: clamp(12px, 4vw, 24px); margin-top: 10px; color: #4d6780; font-size: 13px; }
+	.destinations a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+	.destinations a:hover, .destinations a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+	.entry-buttons { display: grid; grid-template-columns: 1fr; gap: 12px; }
+	.enter-blog.enter-manuscripts { background: #e7f2fb; color: #326c9b; box-shadow: none; }
+	.enter-blog.enter-manuscripts:hover { background: #d9eafa; }
 	.enter-blog { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; min-height: 62px; border-radius: 14px; background: #365f7f; color: #fff; box-shadow: 0 8px 20px #365f7f14; font-size: 17px; font-weight: 650; transition: background .2s, box-shadow .2s; }
 	.enter-blog :global(svg) { font-size: 28px; transition: transform .2s; }
 	.enter-blog:hover { background: #294d6a; box-shadow: 0 8px 24px #365f7f28; }
 	.enter-blog:hover :global(svg) { transform: translateX(5px); }
-	/* 个人文稿入口 */
-	.enter-blog.enter-manuscripts {
-    	margin-bottom: 12px;
-    	background: #edf3f7;
-    	color: #365f7f;
-    	border: 1px solid #d3e0e9;
-    	box-shadow: none;
-	}
-	/* 鼠标悬停效果 */
-	.enter-blog.enter-manuscripts:hover {
-    	background: #dce9f1;
-    	box-shadow: none;
-	}
-	.intro-footer { display: flex; justify-content: space-between; gap: 12px; font-size: 10px; color: #8595a5; margin-top: 24px; }
+	.intro-footer { display: flex; justify-content: space-between; gap: 12px; font-size: 10px; color: #8595a5; margin-top: auto; padding-top: 24px; }
 	.landscape { position: relative; isolation: isolate; background: #102339; color: #fff; min-width: 0; display: flex; flex-direction: column; padding: 42px 40px 25px; overflow: hidden; }
 	.mountains, .landscape-shade { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 	.mountains { object-fit: cover; object-position: 49% center; }
@@ -183,9 +151,9 @@ const destinations = [
 	.photo-credit:hover { color: white; }
 	@keyframes arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 	@media (min-width: 1600px) { .welcome { min-height: 800px; } .introduction { padding: 48px 50px 28px; } .masthead { margin-bottom: 62px; } .landscape { padding: 48px 44px 28px; } }
-	@media (max-height: 820px) and (min-width: 761px) { :global(body) { padding: 24px; } .welcome { min-height: 650px; } .introduction { padding-top: 28px; padding-bottom: 20px; } .masthead { margin-bottom: 30px; } .profile { margin-bottom: 20px; } .profile :global(.avatar) { width: 74px; height: 74px; } .invitation { line-height: 1.75; } .interests { margin-top: 14px; margin-bottom: 20px; } .destination { padding-top: 13px; padding-bottom: 13px; } .entry { padding-top: 20px; } .entry-note { padding-top: 16px; margin-bottom: 15px; } .enter-blog { min-height: 58px; padding-top: 15px; padding-bottom: 15px; } .intro-footer { margin-top: 18px; } .landscape-copy { padding-bottom: 48px; } }
-	@media (max-width: 1100px) and (min-width: 761px) { :global(body) { padding: 24px; } .welcome { grid-template-columns: 1.2fr 1fr; } .introduction { padding: 30px 28px 24px; } .masthead-note { display: none; } .destination { padding: 13px 11px; gap: 9px; } .landscape { padding: 34px 28px 25px; } .outward { font-size: 13px; } }
+	@media (max-height: 820px) and (min-width: 761px) { :global(body) { padding: 24px; } .welcome { min-height: 650px; } .introduction { padding-top: 28px; padding-bottom: 20px; } .masthead { margin-bottom: 30px; } .profile { margin-bottom: 20px; } .profile :global(.avatar) { width: 74px; height: 74px; } .invitation { line-height: 1.75; } .interests { margin-top: 14px; margin-bottom: 20px; } .enter-blog { min-height: 58px; padding-top: 15px; padding-bottom: 15px; } .intro-footer { padding-top: 18px; } .landscape-copy { padding-bottom: 48px; } }
+	@media (max-width: 1100px) and (min-width: 761px) { :global(body) { padding: 24px; } .welcome { grid-template-columns: 1.2fr 1fr; } .introduction { padding: 30px 28px 24px; } .masthead-note { display: none; } .landscape { padding: 34px 28px 25px; } }
 	@media (max-width: 760px) { :global(body) { padding: 20px; display: block; } .welcome { grid-template-columns: 1fr; min-height: auto; max-width: 540px; margin: 0 auto; border-radius: 24px; } .introduction { padding: 27px 27px 22px; } .masthead { margin-bottom: 37px; } .masthead-note { font-size: 10px; } .profile { gap: 16px; } h1 { font-size: 29px; } .hello { font-size: 12px; } .profile :global(.avatar) { width: 74px; height: 74px; border-radius: 22px; } .bio { font-size: 15px; } .invitation { font-size: 13px; } .landscape { min-height: 420px; padding: 29px 28px 23px; } .landscape-copy { padding-top: 80px; padding-bottom: 39px; } h2 { font-size: 36px; } .landscape-caption { margin-top: 16px; } .landscape-shade { background: linear-gradient(180deg, #081b3566, #07162922 20%, #030b1eda 85%, #030b1ef0); } .mountains { object-position: center 44%; } }
-	@media (max-width: 400px) { :global(body) { padding: 12px; } .introduction { padding: 23px 20px 20px; } .masthead-note { display: none; } h1 { font-size: 25px; } .profile { gap: 12px; } .profile :global(.avatar) { width: 65px; height: 65px; border-radius: 19px; } .destination { padding: 13px 10px; gap: 9px; } .destination-detail { font-size: 11px; } .outward { display: none; } .entry-note-en { font-size: 8px; letter-spacing: .6px; } .intro-footer { font-size: 9px; } }
-	@media (prefers-reduced-motion: reduce) { .welcome { animation: none; } .destination, .enter-blog, .enter-blog :global(svg) { transition: none; } }
+	@media (max-width: 400px) { :global(body) { padding: 12px; } .introduction { padding: 23px 20px 20px; } .masthead-note { display: none; } h1 { font-size: 25px; } .profile { gap: 12px; } .profile :global(.avatar) { width: 65px; height: 65px; border-radius: 19px; } .intro-footer { font-size: 9px; } }
+	@media (prefers-reduced-motion: reduce) { .welcome { animation: none; } .enter-blog, .enter-blog :global(svg) { transition: none; } }
 </style>

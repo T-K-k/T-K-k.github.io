@@ -16,7 +16,7 @@
 
 桌面欢迎页 `/` 已有“进入博客”和“视频文稿”两个入口，本次保留该文件及全部现有链接不变。旧的手写文稿首页已备份，再由复用 Fuwari 的分页首页取代。
 
-算法栏目的桌面导航、手机菜单及站点标题都不会直接链接视频文稿或欢迎页；站点标题返回 `/blog/`。文稿栏目使用“文稿 / 归档 / 欢迎页 / GitHub”导航，站点标题返回 `/manuscripts/`。
+算法栏目的桌面导航、手机菜单及站点标题都不会直接链接视频文稿或欢迎页；站点标题返回 `/blog/`。文稿栏目使用“文稿 / 归档 / 欢迎页”导航，站点标题返回 `/manuscripts/`。
 
 ## 为什么能复用
 
@@ -37,7 +37,7 @@ MainGridLayout → Layout / Navbar / SideBar / Footer
 ## 以后添加一篇文稿
 
 1. 复制 `src/content/manuscripts/template.md`，例如命名为 `my-first-video.md`。保留模板的 `draft: true`，防止误发布。
-2. 修改文件顶部的标题、日期、简介、标签、分类和正文。
+2. 修改文件顶部的标题、日期、简介和标签，在 `category` 中填写原视频博主名称，再写入正文。
 3. 完成后将新文件的 `draft` 改成 `false`。模板本身继续保持草稿。
 4. 运行检查和构建，预览无误后按原来的 GitHub Pages 发布流程提交。
 
@@ -50,7 +50,7 @@ published: 2026-11-17
 description: "一两句话介绍这篇文稿。"
 image: ""
 tags: ["思考"]
-category: "视频文稿"
+category: "原视频博主名称"
 draft: false
 lang: ""
 ---

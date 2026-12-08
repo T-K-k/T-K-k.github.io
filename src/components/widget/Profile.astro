@@ -6,9 +6,10 @@ import ImageWrapper from "../misc/ImageWrapper.astro";
 import { getSection, needsFullNavigation } from "../../utils/section-utils";
 
 const config = profileConfig;
-const bio = getSection(Astro.url.pathname) === "manuscripts"
-	? "一个油管视频的搬运工"
-	: "一名正在学习算法竞赛的大学生";
+const bio =
+	getSection(Astro.url.pathname) === "manuscripts"
+		? "一个油管视频的搬运工"
+		: "一名正在学习算法竞赛的大学生";
 ---
 <div class="card-base p-3">
     <a aria-label="Go to About Page" href={url('/about/')} data-no-swup={needsFullNavigation(Astro.url.pathname, url('/about/')) || undefined}

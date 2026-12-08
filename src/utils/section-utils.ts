@@ -19,8 +19,10 @@ export function getSectionTheme(pathname: string) {
 
 export function needsFullNavigation(from: string, to: string): boolean {
 	const about = url("/about/");
-	return pathsEqual(to, url("/")) ||
+	return (
+		pathsEqual(to, url("/")) ||
 		pathsEqual(to, about) ||
 		pathsEqual(from, about) ||
-		getSection(from) !== getSection(to);
+		getSection(from) !== getSection(to)
+	);
 }

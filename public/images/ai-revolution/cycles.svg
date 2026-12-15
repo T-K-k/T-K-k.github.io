@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#f2f6fa">
+  <title>技术－经济范式框架</title>
+  <rect width="760" height="420" fill="#101923"/>
+  <text x="380" y="55" text-anchor="middle" font-size="32" font-weight="bold">技术－经济范式框架</text>
+  <g fill="none" stroke="#94cafa" stroke-width="2.5">
+    <path d="M151 101h-12v89h12M151 289h-12v89h12"/>
+    <path stroke-dasharray="6 5" d="M650 360C739 358 747 119 580 119"/>
+    <path d="M593 110l-14 9 14 9"/>
+  </g>
+  <g font-size="26" font-weight="600" fill="#94cafa">
+    <text x="35" y="155">安装期</text><text x="35" y="343">展开期</text>
+  </g>
+  <g font-size="24">
+    <text x="177" y="128">1. 爆发阶段：新技术出现</text>
+    <text x="177" y="181">2. 狂热阶段：金融资本涌入，形成泡沫</text>
+    <text x="177" y="316">3. 协调阶段：制度调整，经济社会进步</text>
+    <text x="177" y="369">4. 成熟阶段：利润率下降，资本寻找新机会</text>
+  </g>
+  <path d="M36 239H280M480 239H649" stroke="#eab571" stroke-dasharray="7 5" stroke-width="2"/>
+  <text x="380" y="248" font-size="25" text-anchor="middle" fill="#ffbf78" font-weight="600">金融泡沫破裂</text>
+</svg>

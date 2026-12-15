@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" fill="#f2f6fa">
+  <title>创造性破坏</title>
+  <rect width="760" height="330" fill="#101923"/>
+  <text x="380" y="55" font-size="32" font-weight="bold">创造性破坏</text>
+  <g stroke="#344555"><path d="M36 85H724M36 203H724"/></g>
+  <g font-size="19" fill="#94cafa">
+    <text x="180" y="127">带来</text><text x="340" y="127">吸引</text><text x="540" y="127">推动</text>
+    <text x="180" y="245">发工资</text><text x="340" y="245">带动</text><text x="540" y="245">促进</text>
+  </g>
+  <g fill="none" stroke="#94cafa" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path id="arrows" d="M151 151h58l-9 -8m9 8-9 8M303 151h74l-9 -8m9 8-9 8M511 151h58l-9 -8m9 8-9 8"/>
+    <use href="#arrows" y="118"/>
+  </g>
+  <g font-size="25" font-weight="600">
+    <text x="86" y="160">技术创新</text><text x="256" y="160">利润</text><text x="444" y="160">资本涌入</text><text x="660" y="160">生产规模扩大</text>
+    <text x="86" y="278">生产商</text><text x="256" y="278">打工人</text><text x="444" y="278">消费提升</text><text x="660" y="278">经济繁荣</text>
+  </g>
+</svg>
